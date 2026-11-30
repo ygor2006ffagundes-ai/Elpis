@@ -1,5 +1,5 @@
 // Keeps Elpis working offline: the app files are cached on first visit.
-const CACHE = 'elpis-v16';
+const CACHE = 'elpis-v17';
 const SHELL = ['./', './index.html', './app.js', './app.css', './manifest.webmanifest', './apple-touch-icon.png', './icon-192.png', './icon-512.png', './campus-welcome.webp'];
 self.addEventListener('install', (e) => {
   // cache: 'reload' skips the browser's own cache, so a new version never stores old files.
