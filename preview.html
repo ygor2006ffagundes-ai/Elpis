@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elpis — phone preview</title>
+<style>
+  :root { --paper: #F8F7F3; --ink: #181B27; --iris: #5346CD; --sun: #FFD56D; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: radial-gradient(90% 70% at 50% 0%, #FFFFFF 0%, var(--paper) 60%, #ECE9E1 100%); font-family: 'Manrope', system-ui, -apple-system, sans-serif; color: var(--ink); display: flex; flex-direction: column; align-items: center; padding: 20px 16px 40px; }
+  header { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 22px; margin-bottom: 22px; }
+  h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
+  h1 span { width: 28px; height: 28px; border-radius: 50%; background: var(--iris); display: inline-flex; align-items: center; justify-content: center; }
+  .switch { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 800; }
+  .switch button { position: relative; width: 58px; height: 32px; border: 0; border-radius: 16px; background: var(--ink); cursor: pointer; padding: 0; }
+  .switch button::after { content: ''; position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%; background: var(--sun); transition: transform .22s cubic-bezier(.2,.8,.2,1); }
+  .switch button[aria-checked="true"]::after { transform: translateX(26px); }
+  .switch button:focus-visible { outline: 3px solid var(--iris); outline-offset: 3px; }
+  .lab { opacity: .45; transition: opacity .2s; }
+  .lab.on { opacity: 1; }
+  .meta { font-size: 13px; font-weight: 700; color: #555A6B; }
+  .stage { display: flex; justify-content: center; align-items: flex-start; width: 100%; }
+  .device { position: relative; background: #1B1C22; box-shadow: 0 0 0 2px #3A3B44, 0 30px 70px rgba(24, 27, 39, 0.28); transition: border-radius .3s, padding .3s; transform-origin: top center; }
+  .device iframe { display: block; border: 0; background: var(--paper); }
+  /* iPhone 18 Pro Max: 440 × 956 points, Dynamic Island */
+  .iphone { padding: 14px; border-radius: 66px; }
+  .iphone iframe { width: 440px; height: 956px; border-radius: 54px; }
+  .iphone .cut { position: absolute; top: 25px; left: 50%; width: 126px; height: 37px; margin-left: -63px; border-radius: 20px; background: #000; z-index: 2; pointer-events: none; }
+  /* Samsung Galaxy S26+: about 384 × 832 points, punch-hole camera */
+  .android { padding: 10px; border-radius: 40px; }
+  .android iframe { width: 384px; height: 832px; border-radius: 31px; }
+  .android .cut { position: absolute; top: 22px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #000; z-index: 2; pointer-events: none; }
+  .note { max-width: 520px; margin-top: 18px; text-align: center; font-size: 12px; font-weight: 600; color: #6B7083; line-height: 1.5; }
+</style>
+</head>
+<body>
+  <header>
+    <h1><span aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="#FFD56D"><path d="M12 2.5c.7 5.2 3 7.5 8.2 8.2-5.2.7-7.5 3-8.2 8.2-.7-5.2-3-7.5-8.2-8.2 5.2-.7 7.5-3 8.2-8.2z"/></svg></span>Elpis preview</h1>
+    <div class="switch">
+      <span class="lab on" id="lab-ios">iPhone 18 Pro Max</span>
+      <button type="button" role="switch" aria-checked="false" aria-label="Show on Android (Samsung Galaxy S26+)" id="sw"></button>
+      <span class="lab" id="lab-and">Galaxy S26+</span>
+    </div>
+    <span class="meta" id="size">440 × 956</span>
+  </header>
+  <div class="stage"><div class="device iphone" id="dev"><span class="cut" aria-hidden="true"></span><iframe id="app" title="Elpis app" src="./index.html#/Main"></iframe></div></div>
+  <p class="note">Screen sizes in points (iPhone 18 Pro Max 440 × 956; Galaxy S26+ about 384 × 832). The frame is a drawing; the app inside is the real one and works when you tap it.</p>
+<script>
+  var sw = document.getElementById('sw'), dev = document.getElementById('dev'), app = document.getElementById('app');
+  function fit() {
+    var h = sw.getAttribute('aria-checked') === 'true' ? 852 : 984;
+    var avail = window.innerHeight - 150;
+    var s = Math.min(1, avail / h, (window.innerWidth - 32) / (h === 852 ? 404 : 468));
+    dev.style.transform = 'scale(' + s + ')';
+    dev.parentNode.style.height = (h * s) + 'px';
+  }
+  sw.addEventListener('click', function () {
+    var android = sw.getAttribute('aria-checked') !== 'true';
+    sw.setAttribute('aria-checked', android ? 'true' : 'false');
+    dev.className = 'device ' + (android ? 'android' : 'iphone');
+    document.getElementById('lab-ios').classList.toggle('on', !android);
+    document.getElementById('lab-and').classList.toggle('on', android);
+    document.getElementById('size').textContent = android ? '384 × 832' : '440 × 956';
+    fit();
+  });
+  window.addEventListener('resize', fit);
+  fit();
+</script>
+</body>
+</html>
