@@ -1,6 +1,6 @@
 // Keeps Elpis working offline: the app files are cached on first visit.
-const CACHE = 'elpis-v17';
-const SHELL = ['./', './index.html', './app.js', './app.css', './manifest.webmanifest', './apple-touch-icon.png', './icon-192.png', './icon-512.png', './campus-welcome.webp'];
+const CACHE = 'elpis-v18';
+const SHELL = ['./', './index.html', './app.js', './app.css', './manifest.webmanifest', './apple-touch-icon.png', './icon-192.png', './icon-512.png', './welcome-film-first.jpg', './campus-model.webp'];
 self.addEventListener('install', (e) => {
   // cache: 'reload' skips the browser's own cache, so a new version never stores old files.
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
@@ -14,6 +14,8 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   const isFont = url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
   if (url.origin !== location.origin && !isFont) return;
+  // Videos are streamed in pieces (range requests); let the browser handle them directly.
+  if (req.headers.has('range') || /\.mp4$/.test(url.pathname)) return;
   // The app itself (pages, app.js, app.css, manifest): always ask GitHub whether there is a newer copy
   // ('no-cache' checks with the server; unchanged files come back as a tiny "not modified").
   // Without this, browsers may reuse a copy up to 10 minutes old after an upload.
