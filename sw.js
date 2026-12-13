@@ -1,5 +1,5 @@
 // Keeps Elpis working offline: the app files are cached on first visit.
-const CACHE = 'elpis-v29';
+const CACHE = 'elpis-v30';
 const SHELL = ['./', './index.html', './app.js', './app.css', './manifest.webmanifest', './apple-touch-icon.png', './icon-192.png', './icon-512.png', './welcome-card.jpg', './campus-model.webp'];
 self.addEventListener('install', (e) => {
   // cache: 'reload' skips the browser's own cache, so a new version never stores old files.
@@ -16,6 +16,12 @@ self.addEventListener('fetch', (e) => {
   if (url.origin !== location.origin && !isFont) return;
   // Videos are streamed in pieces (range requests); let the browser handle them directly.
   if (req.headers.has('range') || /\.mp4$/.test(url.pathname)) return;
+  // 3D campus models: kept on the phone once downloaded (cache first), so they open instantly next time.
+  // A new app version clears the old cache, so an updated model is fetched again.
+  if (url.origin === location.origin && /\.glb$/.test(url.pathname)) {
+    e.respondWith(caches.open(CACHE).then((c) => c.match(req).then((hit) => hit || fetch(req).then((res) => { if (res.ok) c.put(req, res.clone()); return res; }))));
+    return;
+  }
   // The app itself (pages, app.js, app.css, manifest): always ask GitHub whether there is a newer copy
   // ('no-cache' checks with the server; unchanged files come back as a tiny "not modified").
   // Without this, browsers may reuse a copy up to 10 minutes old after an upload.
