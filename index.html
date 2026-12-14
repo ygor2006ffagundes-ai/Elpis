@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-wVN0yv4HBajZymwOsF1dLrIvKhuwBcTU2xG05rJ4EL8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://vtvjrqnzifpttfmkkhue.supabase.co; media-src 'self' blob: https://vtvjrqnzifpttfmkkhue.supabase.co; connect-src 'self' blob: data: https://vtvjrqnzifpttfmkkhue.supabase.co wss://vtvjrqnzifpttfmkkhue.supabase.co; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Elpis</title>
 <meta name="description" content="Elpis — where hope meets opportunity. Colleges, guides and community for Bay Area students.">
@@ -9,7 +10,23 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Elpis">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>
+/* iPhone Home Screen app: iOS takes the colour behind the clock (and the clock's own colour) from the page as it first
+   appears, so the page background is set to the first screen's colour before anything is drawn. Matches setBarColor /
+   paintTop in src/main.js: welcome = lavender sky, any other page = paper; dark versions in dark mode. */
+(function () {
+  try {
+    if (navigator.standalone !== true) return;
+    var root = document.documentElement, d = JSON.parse(localStorage.getItem('elpis.app.v1') || '{}');
+    var t = (d.settings || {}).theme, dark = t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+    var h = location.hash, welcome = innerWidth < 1024 && (/^#\/Main\b/.test(h) || (!/^#\/\w/.test(h) && !d.session));
+    root.dataset.iosapp = '1';
+    var bg = welcome ? (dark ? '#1F1958' : '#D3CAFD') : (dark ? '#14151C' : '#FAF9FE');
+    document.write('<style id="ios-first-bg">html[data-iosapp], html[data-iosapp] body { background: ' + bg + '; }</style>');
+  } catch (e) {}
+})();
+</script>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
@@ -17,11 +34,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./app.css?v=ae671ec290">
+<link rel="stylesheet" href="./app.css?v=552782117b">
 </head>
 <body>
 <div id="app"></div>
 <noscript>Elpis needs JavaScript to run.</noscript>
-<script src="./app.js?v=85e56b506c"></script>
+<script src="./app.js?v=5c5ef4f3af"></script>
 </body>
 </html>

@@ -1,4 +1,5 @@
 -- Elpis 004: direct messages (one-to-one chats, message requests, photos and documents)
+-- AFTER RUNNING THIS FILE AGAIN, ALSO RUN 007-security.sql AGAIN (it tightens rules this file resets).
 -- Run AFTER setup.sql, 002-social.sql and 003-comments.sql: Supabase → SQL Editor → New query → paste → Run.
 -- Safe to run again. Messages are private between the two people and stored by Elpis (not end-to-end encrypted).
 

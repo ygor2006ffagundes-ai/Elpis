@@ -1,4 +1,5 @@
 -- Elpis 002: social foundation (verified accounts, follows, blocks, reports, who-can-message)
+-- AFTER RUNNING THIS FILE AGAIN, ALSO RUN 007-security.sql AGAIN (it tightens rules this file resets).
 -- Run AFTER setup.sql: Supabase → SQL Editor → New query → paste this whole file → Run.
 -- Safe to run again. If you ever run setup.sql again, run this file again afterwards
 -- (it replaces the profiles and posts read rules from setup.sql).

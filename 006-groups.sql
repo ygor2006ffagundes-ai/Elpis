@@ -1,4 +1,5 @@
 -- Elpis 006: groups (private group chats, discovery, invites, roles, polls, files, voice), live updates,
+-- AFTER RUNNING THIS FILE AGAIN, ALSO RUN 007-security.sql AGAIN (it tightens rules this file resets).
 -- read receipts and online/last-active privacy. Also upgrades 1:1 messages (edit within 15 minutes, live updates).
 -- Run AFTER setup.sql and 002–005: Supabase → SQL Editor → New query → paste → Run. Safe to run again.
 -- If 004-messages.sql is ever re-run, re-run this file after it.

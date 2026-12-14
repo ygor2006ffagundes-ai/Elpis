@@ -1,4 +1,5 @@
 -- Elpis database setup
+-- AFTER RUNNING THIS FILE AGAIN, ALSO RUN 007-security.sql AGAIN (it tightens rules this file resets).
 -- Paste this whole file into Supabase → SQL Editor → New query, then click Run.
 -- Safe to run again: it only creates what is missing and refreshes the security rules.
 

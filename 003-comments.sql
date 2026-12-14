@@ -1,4 +1,5 @@
 -- Elpis 003: comments on posts (replies, comment likes, turning comments off)
+-- AFTER RUNNING THIS FILE AGAIN, ALSO RUN 007-security.sql AGAIN (it tightens rules this file resets).
 -- Run AFTER setup.sql and 002-social.sql: Supabase → SQL Editor → New query → paste → Run.
 -- Safe to run again.
 
