@@ -1,6 +1,6 @@
 // Keeps Elpis working offline: the app files are cached on first visit.
-const CACHE = 'elpis-v35';
-const SHELL = ['./', './index.html', './app.js', './app.css', './manifest.webmanifest', './apple-touch-icon.png', './icon-192.png', './icon-512.png', './welcome-card.jpg', './campus-model.webp'];
+const CACHE = 'elpis-v36';
+const SHELL = ['./', './index.html', './app.js', './app.css', './manifest.webmanifest', './apple-touch-icon.png', './icon-192.png', './icon-512.png', './welcome-card.jpg', './campus-model.webp', './manrope-latin.woff2', './manrope-latin-ext.woff2'];
 self.addEventListener('install', (e) => {
   // cache: 'reload' skips the browser's own cache, so a new version never stores old files.
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
@@ -12,13 +12,12 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  const isFont = url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
-  if (url.origin !== location.origin && !isFont) return;
+  if (url.origin !== location.origin) return;
   // Videos are streamed in pieces (range requests); let the browser handle them directly.
   if (req.headers.has('range') || /\.mp4$/.test(url.pathname)) return;
-  // 3D campus models: kept on the phone once downloaded (cache first), so they open instantly next time.
+  // 3D campus models and the font: kept on the phone once downloaded (cache first), so they open instantly next time.
   // A new app version clears the old cache, so an updated model is fetched again.
-  if (url.origin === location.origin && /\.glb$/.test(url.pathname)) {
+  if (url.origin === location.origin && /\.(glb|woff2)$/.test(url.pathname)) {
     e.respondWith(caches.open(CACHE).then((c) => c.match(req).then((hit) => hit || fetch(req).then((res) => { if (res.ok) c.put(req, res.clone()); return res; }))));
     return;
   }
